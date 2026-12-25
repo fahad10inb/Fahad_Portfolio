@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import Prose from "../../components/Prose.astro";
+export async function getStaticPaths() {
+  const files = Object.values(import.meta.glob("../../content/writing/*.md", { eager: true })) as any[];
+  return files.map((f) => ({ params: { slug: f.file.split(/[\\/]/).pop().replace(/\.md$/, "") }, props: { f } }));
+}
+const { f } = Astro.props as any;
+const fm = f.frontmatter, Content = f.Content;
+const slug = f.file.split(/[\\/]/).pop().replace(/\.md$/, "");
+---
+<Base title={`${fm.title} · Fahad Fasalu Rahiman`} description={fm.summary} path={`/writing/${slug}/`}>
+  <article class="post">
+    <a class="back" href="/">← Home</a>
+    <p class="date">{fm.date}</p>
+    <h1>{fm.title}</h1>
+    <p class="sum">{fm.summary}</p>
+    <Prose><Content /></Prose>
+  </article>
+</Base>
+<style>
+  .post { padding: 110px 48px 96px; max-width: 900px; }
+  .back { font: 500 13px "Martian Mono", monospace; text-decoration: none; color: var(--soft); }
+  .date { font: 500 13px "Martian Mono", monospace; color: var(--acc); margin: 40px 0 8px; }
+  h1 { margin: 0; font: 800 clamp(44px, 7vw, 92px)/.95 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; }
+  .sum { font-size: 22px; color: var(--soft); max-width: 40ch; margin: 18px 0 40px; }
+  @media (max-width: 800px) { .post { padding: 110px 22px 72px; } }
+</style>

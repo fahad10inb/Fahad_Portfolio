@@ -1,0 +1,78 @@
+---
+// Shared page shell: fonts, Night Map colours, the live top bar and the footer.
+import { person } from "../data/site.js";
+import map from "../data/map.json";
+interface Props { title?: string; description?: string; path?: string }
+const { title = `${person.name} · AI engineer, Dubai`, description = person.line, path = "/" } = Astro.props;
+const site = "https://fahad10-portfolio.vercel.app";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={site + path} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={site + "/og.png"} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0A0D0C" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: person.name, jobTitle: person.role, address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" }, url: site, sameAs: [person.github, person.linkedin] })} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a href="/" class="who"><b>{person.name.toUpperCase()}</b> · AI ENGINEER</a>
+    <span class="live">● LIVE · {map.total} STARTUPS · UPDATED {map.asOf}</span>
+    <span>DUBAI <b class="clock">--:--:--</b></span>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <p>B.Tech Computer Science, Government Model Engineering College, Kochi, 2026 · CGPA 9.16</p>
+    <p>Top 30 of 400+, Google Developer Groups Build with AI Hackathon 2024 · Top 12 of 650+, CSRBOX x IBM AI/ML 2024</p>
+    <p>Off the clock: cricket. Hence Flipside.</p>
+    <p><a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.github}>GitHub</a> · <a href={person.linkedin}>LinkedIn</a> · Dubai, GST (UTC+4) · Updated December 2026</p>
+  </footer>
+  <script is:inline>
+    (function () {
+      function tick() {
+        var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.querySelectorAll(".clock").forEach(function (e) { e.textContent = t; });
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root { --bg:#0A0D0C; --ink:#ECEFED; --soft:#A3ADA9; --dim:#7D8884; --acc:#43D19E; --sand:#E8C37A; --rule:#232A27; --panel:#111614; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color-scheme: dark; }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: var(--ink); text-decoration-color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a:hover { text-decoration-thickness: 2px; color: #fff; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: "Martian Mono", ui-monospace, monospace; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--acc); color: #06110D; padding: 8px 12px; z-index: 50; }
+  .skip:focus { left: 12px; }
+  .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; gap: 16px; padding: 22px 48px; font: 400 12px "Martian Mono", monospace; color: var(--soft); letter-spacing: .02em; }
+  .bar b { color: var(--ink); font-weight: 500; }
+  .bar .who { text-decoration: none; color: var(--soft); }
+  .live { color: var(--acc); }
+  .foot { border-top: 1px solid var(--rule); padding: 40px 48px 56px; font: 400 12.5px/1.9 "Martian Mono", monospace; color: var(--dim); }
+  .foot p { margin: 0; }
+  .foot a { color: var(--soft); }
+  @media (max-width: 800px) {
+    .bar { padding: 16px 22px; flex-wrap: wrap; row-gap: 4px; }
+    .bar .live { order: 3; width: 100%; }
+    .foot { padding: 32px 22px 48px; }
+  }
+</style>

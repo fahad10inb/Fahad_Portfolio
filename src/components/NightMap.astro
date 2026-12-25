@@ -1,0 +1,27 @@
+---
+// The hero: every startup on uaestartupmap.com as a light on a tilted map of the UAE coast.
+// Pure SVG + CSS (no WebGL), so it is fast; motion stops for people who ask for reduced motion.
+import map from "../data/map.json";
+---
+<div class="stage" aria-hidden="true">
+  <div class="tilt">
+    <svg viewBox={`0 0 ${map.w} ${map.h}`} class="nm">
+      <g class="land">{map.paths.map((d) => <path d={d} />)}</g>
+      <g class="dots">{map.dots.map(([x, y], i) => <circle cx={x} cy={y} r="4.4" style={`--i:${i % 23}`} />)}</g>
+    </svg>
+  </div>
+</div>
+<div class="fade" aria-hidden="true"></div>
+
+<style>
+  .stage { position: absolute; inset: -10% -12% 0 8%; perspective: 1400px; display: grid; place-items: center; pointer-events: none; }
+  .tilt { width: min(1250px, 115vw); transform: rotateX(56deg) rotateZ(-14deg) translateY(-6%); transform-style: preserve-3d; animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: rotateX(52deg) rotateZ(-8deg) translateY(-4%); } }
+  .nm { width: 100%; height: auto; display: block; overflow: visible; }
+  .land path { fill: #121816; stroke: #2B3A35; stroke-width: 1.2; }
+  .dots circle { fill: var(--acc); filter: drop-shadow(0 0 6px rgba(67,209,158,.9)); opacity: 0; animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 45ms + .4s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+  .fade { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 18%, rgba(10,13,12,.55) 45%, rgba(10,13,12,0) 75%); pointer-events: none; }
+  @media (max-width: 800px) { .stage { inset: -18% -45% 22% -12%; } }
+  @media (prefers-reduced-motion: reduce) { .tilt { animation: none; } .dots circle { animation: none; opacity: 1; } }
+</style>

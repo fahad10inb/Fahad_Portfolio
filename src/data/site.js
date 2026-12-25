@@ -1,0 +1,79 @@
+// Every fact here is checked against D:/Interview_Prep/portfolio/BRIEF.md (verified 24 to 25 Dec 2026).
+export const person = {
+  name: "Fahad Fasalu Rahiman",
+  role: "Full-stack AI engineer",
+  city: "Dubai",
+  line: "I build AI products, and the checks that prove they did what they said.",
+  avail: "UAE resident · available now · open to remote",
+  now: "Now: full-stack engineer at an AI companion startup. Evenings: the UAE Startup Map.",
+  email: "fahadrahiman10@gmail.com",
+  cv: "/Fahad_Fasalu_Rahiman_Resume.pdf",
+  github: "https://github.com/fahad10inb",
+  linkedin: "https://www.linkedin.com/in/fahad-rahiman",
+};
+
+export const impact = [
+  { n: "636", l: "UAE startups on one map, each with its sources" },
+  { n: "59%", l: "of an AI agent's success claims caught false on one benchmark suite" },
+  { n: "2,400+", l: "automated tests on a production AI app" },
+  { n: "83→100%", l: "stored facts reaching the prompt" },
+];
+
+export const projects = [
+  {
+    slug: "uae-startup-map", title: "UAE Startup Map", meta: "2026 · solo · live",
+    summary: "A public map of every UAE startup I could find and check. The lights at the top of this page are it.",
+    caso: [
+      ["Context", "No public list of UAE startups said where its facts came from."],
+      ["Approach", "Publish the rules, the gaps and the sources. Rules answer questions first; the model only picks a tool."],
+      ["System", "Weekly pipeline over 40+ job boards, 117 checks before every deploy, a WCAG 2.2 AA test on 20 screens."],
+      ["Outcome", "636 startups, 188 sourced funding rounds, Ask-the-map eval 32 of 32."],
+    ],
+    links: [["Live site", "https://uaestartupmap.com"]],
+  },
+  {
+    slug: "corrobo", title: "Corrobo", meta: "2026 · solo · published on PyPI",
+    summary: "When an AI agent says done, Corrobo reads the real system to see whether it actually happened.",
+    caso: [
+      ["Context", "Agents and their tools report success when nothing happened: the say-do gap."],
+      ["Approach", "Deterministic checks of a declared effect against real state. An LLM opinion is only ever a labelled guess."],
+      ["System", "Python core, SQLite, Postgres and REST state sources, an MCP proxy, signed verdicts, LangChain and OpenAI Agents SDK adapters."],
+      ["Outcome", "8 of 8 live checks matched the database. 59% of success claims false on one public suite."],
+    ],
+    links: [["PyPI", "https://pypi.org/project/corrobo/"], ["Free checker", "https://fahad10inb.github.io/did-my-agent-lie/"]],
+  },
+  {
+    slug: "ai-companion", title: "AI companion app", meta: "May 2026 to now · full-stack engineer at a stealth startup",
+    summary: "Shipped a generative-AI companion end to end, then built the tests that keep it honest.",
+    caso: [
+      ["Context", "A companion has to remember the person and stay safe, and both fail quietly."],
+      ["Approach", "Hybrid memory search, safety checks in code rather than prompt rules, simulated users as a release gate."],
+      ["System", "Flutter app, FastAPI with 40+ endpoints and SSE, Supabase Postgres with pgvector, Gemini Live voice."],
+      ["Outcome", "2,400+ tests. Facts reaching the prompt 83% to 100%. 3.3 s median reply."],
+    ],
+    links: [],
+  },
+  {
+    slug: "receptionai", title: "ReceptionAI", meta: "2026 · solo · deployed",
+    summary: "A WhatsApp receptionist for UAE real-estate agencies, with code that checks the model did what it said.",
+    caso: [
+      ["Context", "A model that says \"I've saved your details\" without saving them loses an agency real buyers."],
+      ["Approach", "A deterministic net captures every lead the model skips; a permit gate means it never sees an unpermitted price."],
+      ["System", "FastAPI, Gemini function calling, WhatsApp Cloud API, Supabase Postgres, multi-tenant, on Render."],
+      ["Outcome", "362 tests. 103 of 103 clean replies on the English and Arabic hallucination eval."],
+    ],
+    links: [["Code", "https://github.com/fahad10inb/agent-platform"]],
+  },
+];
+
+export const also = [
+  { t: "Flipside", d: "Change one moment in a classic cricket match and AI writes what happens next.", u: "https://flipsidecricket.vercel.app" },
+  { t: "SyncTrek", d: "Multi-agent travel itineraries. 58 stars on GitHub.", u: "https://github.com/fahad10inb/SyncTrek" },
+  { t: "FinSight", d: "Market data and ML insights, built with a team of four.", u: "https://github.com/fahad10inb/Stock_prediction" },
+];
+
+export const oss = [
+  { t: "StaysUp agentbus-cockpit #195", s: "open", d: "Text cuts that never split a flag or a skin-tone emoji. Grew out of my review of #101.", u: "https://github.com/StaysUp/agentbus-cockpit/pull/195" },
+  { t: "dontbemichael #240", s: "merged", d: "Mail search no longer fails on an email with an unreadable date.", u: "https://github.com/agentvivekkumar/dontbemichael/pull/240" },
+  { t: "Crawl4AI #2758", s: "issue", d: "Error pages were cached and later returned as success. Found while testing it on 100 sites.", u: "https://github.com/unclecode/crawl4ai/issues/2758" },
+];

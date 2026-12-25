@@ -1,47 +1,9 @@
-# Fahad Fasalu Rahiman - Personal Portfolio
+# fahad10-portfolio
 
-Welcome to my personal portfolio website. I am Fahad Fasalu Rahiman, an AI Engineer and Full Stack Developer currently pursuing a B.Tech in Computer Science Engineering. This portfolio showcases my skills, experience, projects, and ways to get in touch.
+Personal site of Fahad Fasalu Rahiman, full-stack AI engineer in Dubai. Live at https://fahad10-portfolio.vercel.app
 
-## About Me
+Built with Astro as a static site. The only JavaScript is the clock and the copy-email button; the hero map is SVG and CSS.
 
-- AI Enthusiast passionate about machine learning and AI-driven solutions.
-- Full Stack Developer proficient in frontend and backend technologies.
-- Innovation-focused with a drive to implement creative solutions.
-- Strong team player with leadership and communication skills.
-- Results-driven with a proven track record of achievements.
-- Quick learner with multiple certifications and continuous growth.
-
-## Skills
-
-### Technical Skills
-Python, Machine Learning, React, MongoDB, SQL, Java, C, Git, CSS, Node.js, Flutter
-
-### Soft Skills
-Leadership, Communication, Time Management, Conflict Resolution, Teamwork, Critical Thinking
-
-### Core Interests
-Machine Learning, Data Science, Deep Learning, Problem Solving
-
-## Experience & Projects
-
-### Work Experience
-- AI Engineer Intern at Stealth Startup: Developed AI-powered English learning solutions using Flutter, Whisper, Hugging Face Transformers, and Python.
-  
-### Featured Projects
-- **Finsight**: Financial data analysis platform with investment insights. Technologies: Yahoo Finance API, Supabase, Machine Learning, React, Python.
-- **SyncTrek**: AI-based itinerary preparation mobile app. Technologies: Python, Flutter. [GitHub](https://github.com/fahad10inb/SyncTrek)
-- **SmartSync**: Automated traffic management system using machine learning and real-time data. Technologies: Python, Yolo, TensorFlow, OpenCV.
-- **Group.ai**: AI-driven chatbot system for personalized recommendations using NLP and cloud technologies. Technologies: IBM Watson Assistant, IBM Cloud, React.
-
-## Contact
-
-Feel free to reach out for collaborations, internships, or tech conversations!
-
-- Email: fahadrahiman10@gmail.com
-- Phone: +91 9778367899
-- LinkedIn: [https://www.linkedin.com/in/fahad-rahiman-3131a9255](https://www.linkedin.com/in/fahad-rahiman-3131a9255)
-- GitHub: [https://github.com/fahad10inb](https://github.com/fahad10inb)
-
----
-
-*Thank you for visiting my portfolio!*
+- `npm ci && npm run dev` to work on it, `npm run build` to build `dist/`.
+- `src/data/site.js`: homepage facts. `src/content/work/*.md`: case studies. `src/content/writing/*.md`: posts.
+- `node scripts/build-map.mjs [path to uae-startups]` refreshes `src/data/map.json` (startup positions and counts from the UAE Startup Map).

@@ -1,0 +1,19 @@
+---
+// Long-form styles shared by case studies and posts.
+---
+<div class="prose"><slot /></div>
+<style>
+  .prose { max-width: 720px; font-size: 19px; line-height: 1.7; color: #D3DAD7; }
+  .prose :global(h2) { font: 800 34px/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; color: var(--ink); margin: 56px 0 14px; }
+  .prose :global(h3) { font: 700 22px/1.25 "Bricolage Grotesque", sans-serif; color: var(--ink); margin: 32px 0 8px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 18px; }
+  .prose :global(li) { margin: 0 0 8px; }
+  .prose :global(strong) { color: var(--ink); }
+  .prose :global(code) { font: 400 15px "Martian Mono", monospace; background: var(--panel); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+  .prose :global(pre) { background: var(--panel); border: 1px solid var(--rule); padding: 16px; border-radius: 6px; overflow-x: auto; }
+  .prose :global(pre code) { border: 0; padding: 0; background: none; }
+  .prose :global(blockquote) { margin: 0 0 18px; padding-left: 18px; border-left: 2px solid var(--acc); color: var(--soft); }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 16px; margin: 0 0 18px; }
+  .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--rule); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }
+  .prose :global(th) { font: 500 12px "Martian Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--acc); }
+</style>
