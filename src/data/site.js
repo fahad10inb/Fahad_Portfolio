@@ -14,8 +14,8 @@ export const person = {
 
 export const impact = [
   { n: "636", l: "UAE startups on one map, each with its sources" },
-  { n: "59%", l: "of an AI agent's success claims caught false on one benchmark suite" },
-  { n: "2,400+", l: "automated tests on a production AI app" },
+  { n: "59%", l: "of an agent's success claims were false on Agent-Diff's Box suite (10 of 17)" },
+  { n: "4,100+", l: "test functions on a production AI app" },
   { n: "83→100%", l: "stored facts reaching the prompt" },
 ];
 
@@ -32,13 +32,13 @@ export const projects = [
     links: [["Live site", "https://uaestartupmap.com"]],
   },
   {
-    slug: "corrobo", media: [["checker.png", "Did my agent lie? A free checker built on the same idea, in the browser"], ["judged.png", "How a claim is judged: fixed rules, the same verdict for the same input"]], title: "Corrobo", meta: "2026 · solo · published on PyPI",
+    slug: "corrobo", media: [["checker-result.png", "Did my agent lie? on a real run: the agent said booked, the booking tool returned HTTP 409. Verdict: contradicted"], ["judged.png", "How a claim is judged: fixed rules, the same verdict for the same input"]], title: "Corrobo", meta: "2026 · solo · published on PyPI",
     summary: "When an AI agent says done, Corrobo reads the real system to see whether it actually happened.",
     caso: [
       ["Context", "Agents and their tools report success when nothing happened: the say-do gap."],
       ["Approach", "Deterministic checks of a declared effect against real state. An LLM opinion is only ever a labelled guess."],
       ["System", "Python core, SQLite, Postgres and REST state sources, an MCP proxy, signed verdicts, LangChain and OpenAI Agents SDK adapters."],
-      ["Outcome", "8 of 8 live checks matched the database. 59% of success claims false on one public suite."],
+      ["Outcome", "8 of 8 live checks matched the database. On Agent-Diff's Box suite, 10 of 17 success claims (59%) were false."],
     ],
     links: [["PyPI", "https://pypi.org/project/corrobo/"], ["Free checker", "https://fahad10inb.github.io/did-my-agent-lie/"]],
   },
@@ -49,12 +49,12 @@ export const projects = [
       ["Context", "A companion has to remember the person and stay safe, and both fail quietly."],
       ["Approach", "Hybrid memory search, safety checks in code rather than prompt rules, simulated users as a release gate."],
       ["System", "Flutter app, FastAPI with 40+ endpoints and SSE, Supabase Postgres with pgvector, Gemini Live voice."],
-      ["Outcome", "2,400+ tests. Facts reaching the prompt 83% to 100%. 3.3 s median reply."],
+      ["Outcome", "4,100+ test functions. Facts reaching the prompt 83% to 100%. 3.3 s median reply."],
     ],
     links: [],
   },
   {
-    slug: "receptionai", media: [["demo.png", "The live demo: the chat on the left, every action the agent takes on the right"], ["landing.png", "The product page for Dubai real-estate brokerages, in English and Arabic"]], title: "ReceptionAI", meta: "2026 · solo · deployed",
+    slug: "receptionai", media: [["demo-convo.png", "The live demo on a real conversation: lead captured, calendar checked, viewing booked"], ["landing.png", "The product page for Dubai real-estate brokerages, in English and Arabic"]], title: "ReceptionAI", meta: "2026 · solo · deployed",
     summary: "A WhatsApp receptionist for UAE real-estate agencies, with code that checks the model did what it said.",
     caso: [
       ["Context", "A model that says \"I've saved your details\" without saving them loses an agency real buyers."],
@@ -82,4 +82,13 @@ export const oss = [
 export const talks = [
   { title: "The say-do gap in AI agents", event: "AI Tinkerers Dubai", date: "August 2026",
     desc: "Why an agent's \"done\" needs checking against the real system, and how I check it.", links: [["See the post on LinkedIn", "https://www.linkedin.com/posts/fahad-rahiman_aitinkerers-aitinkerersdubai-ugcPost-7492493484197842944-HAf3/"]] },
+];
+
+// Only what I can discuss in depth in an interview.
+export const stack = [
+  ["AI", "Gemini (incl. Live voice), function calling and agents, RAG with pgvector hybrid search, eval harnesses and LLM judges, MCP, LangChain and OpenAI Agents SDK adapters"],
+  ["Backend", "Python, FastAPI, Node.js, PostgreSQL / Supabase, REST, WebSockets, SSE, WhatsApp Cloud API"],
+  ["Frontend", "TypeScript, React, Astro, Flutter, Leaflet, three.js"],
+  ["Reliability", "pytest, rubric-graded simulated users, browser and WCAG 2.2 accessibility tests, CI on GitHub Actions"],
+  ["Shipping", "Vercel, Render, Supabase, GitHub Actions pipelines"],
 ];

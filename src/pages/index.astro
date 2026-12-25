@@ -5,7 +5,7 @@ import MediaDeck from "../components/MediaDeck.astro";
 import { Image } from "astro:assets";
 const thumbs = import.meta.glob<{ default: ImageMetadata }>("../assets/work/also/*.png", { eager: true });
 import map from "../data/map.json";
-import { person, impact, projects, also, oss, talks } from "../data/site.js";
+import { person, impact, projects, also, oss, talks, stack } from "../data/site.js";
 const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager: true })) as any[];
 ---
 <Base>
@@ -18,7 +18,8 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
       <p class="meta">{person.avail}</p>
       <p class="links">
         <a href={person.cv}>CV (PDF)</a>
-        <button type="button" class="copy" data-email={person.email}>Copy email</button>
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+        <button type="button" class="copy" data-email={person.email}>Copy</button>
         <a href={person.github}>GitHub</a>
         <a href={person.linkedin}>LinkedIn</a>
       </p>
@@ -42,6 +43,11 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
         <MediaDeck slug={p.slug} media={p.media} flip={i % 2 === 1} num={i + 1} />
       </article>
     ))}
+  </section>
+
+  <section class="sec" aria-labelledby="stack">
+    <h2 id="stack" class="label">Stack</h2>
+    <dl class="stack">{stack.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
 
   {posts.length > 0 && (
@@ -78,7 +84,7 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
 <script>
   document.querySelectorAll<HTMLButtonElement>(".copy").forEach((b) =>
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(b.dataset.email || ""); b.textContent = "Email copied"; }
+      try { await navigator.clipboard.writeText(b.dataset.email || ""); b.textContent = "Copied"; }
       catch { location.href = "mailto:" + b.dataset.email; }
     }));
 </script>
@@ -120,6 +126,10 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
   dd { margin: 0; font-size: 16px; color: #C9D1CE; line-height: 1.5; }
   .plinks { display: flex; flex-wrap: wrap; gap: 10px 22px; font: 500 14px "Martian Mono", monospace; margin: 28px 0 0; }
   .plinks a { text-decoration: none; border-bottom: 1px solid var(--acc); padding: 6px 0 2px; }
+  .stack { margin: 8px 0 0; border-top: 1px solid var(--rule); }
+  .stack div { display: grid; grid-template-columns: 220px 1fr; column-gap: 40px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .stack dt { margin: 3px 0 0; }
+  .stack dd { font-size: 17px; color: #D3DAD7; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
   .list { list-style: none; margin: 0; padding: 0; }
   .also li { display: flex; gap: 16px; align-items: flex-start; }
@@ -154,6 +164,7 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
     .th { flex-basis: 96px; }
     .two { grid-template-columns: 1fr; gap: 40px; }
     .talk { grid-template-columns: 1fr; }
+    .stack div { grid-template-columns: 1fr; row-gap: 6px; }
     .tmeta { grid-row: auto; margin: 0 0 8px; }
     .lede { font-size: 21px; }
   }
