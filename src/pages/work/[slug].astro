@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Prose from "../../components/Prose.astro";
 import { projects } from "../../data/site.js";
+import { Image } from "astro:assets";
 export async function getStaticPaths() {
   const files = Object.values(import.meta.glob("../../content/work/*.md", { eager: true })) as any[];
   const sorted = files.sort((a, b) => a.frontmatter.order - b.frontmatter.order);
@@ -15,6 +16,8 @@ const { f, slug, next, n, of } = Astro.props as any;
 const fm = f.frontmatter;
 const Content = f.Content;
 const p = projects.find((x) => x.slug === slug);
+const all = import.meta.glob<{ default: ImageMetadata }>("../../assets/work/*/*.png", { eager: true });
+const shots = (p?.media || []).map(([f, cap]) => ({ img: all[`../../assets/work/${slug}/${f}`]?.default, cap })).filter((x) => x.img);
 ---
 <Base title={`${fm.title} · Fahad Fasalu Rahiman`} description={fm.summary} path={`/work/${slug}/`}>
   <article class="cs">
@@ -28,6 +31,11 @@ const p = projects.find((x) => x.slug === slug);
       <div class="wide"><dt>Stack</dt><dd>{fm.stack}</dd></div>
     </dl>
     {p && p.links.length > 0 && <p class="plinks">{p.links.map(([l, u]) => <a href={u}>{l}</a>)}</p>}
+    {shots.length > 0 && (
+      <div class="shots">{shots.map((x, i) => (
+        <figure><button type="button" class="zoom" data-full={x.img.src} data-cap={`FIG. 0${n}.${"AB"[i]} · ${x.cap}`} aria-label={`Open larger: ${x.cap}`}><Image src={x.img} alt={x.cap} widths={[640, 960, 1440]} sizes="(max-width: 800px) 92vw, 460px" loading={i ? "lazy" : "eager"} /></button><figcaption><span>FIG. 0{n}.{"AB"[i]}</span> {x.cap}</figcaption></figure>
+      ))}</div>
+    )}
     <Prose><Content /></Prose>
     <a class="next" href={`/work/${next.slug}/`}><span>Next case study</span><b>{next.title} →</b></a>
   </article>
@@ -44,9 +52,16 @@ const p = projects.find((x) => x.slug === slug);
   dd { margin: 0; font-size: 16px; color: #C9D1CE; }
   .plinks { display: flex; gap: 22px; font: 500 14px "Martian Mono", monospace; margin: 22px 0 8px; }
   .plinks a { text-decoration: none; border-bottom: 1px solid var(--acc); padding: 6px 0 2px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 36px 0 8px; }
+  .shots figure { margin: 0; }
+  .shots .zoom { display: block; width: 100%; padding: 0; border: 1px solid #2B3A35; border-radius: 8px; overflow: hidden; background: #0D1110; cursor: zoom-in; line-height: 0; }
+  .shots :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .5s; }
+  .shots .zoom:hover :global(img) { transform: scale(1.03); }
+  .shots figcaption { font: 400 12px/1.5 "Martian Mono", monospace; color: var(--dim); margin-top: 10px; }
+  .shots figcaption span { color: var(--acc); }
   .next { display: flex; flex-direction: column; gap: 6px; margin-top: 72px; padding: 28px 0; border-top: 1px solid var(--rule); text-decoration: none; }
   .next span { font: 500 12px "Martian Mono", monospace; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; }
   .next b { font: 800 40px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; }
   .next:hover b { color: var(--acc); }
-  @media (max-width: 800px) { .cs { padding: 110px 22px 72px; } .strip { grid-template-columns: 1fr; } .strip .wide { grid-column: auto; } }
+  @media (max-width: 800px) { .cs { padding: 110px 22px 72px; } .strip { grid-template-columns: 1fr; } .strip .wide { grid-column: auto; } .shots { grid-template-columns: 1fr; } }
 </style>

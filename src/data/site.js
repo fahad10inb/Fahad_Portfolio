@@ -21,7 +21,7 @@ export const impact = [
 
 export const projects = [
   {
-    slug: "uae-startup-map", title: "UAE Startup Map", meta: "2026 · solo · live",
+    slug: "uae-startup-map", media: [["map.png", "The live map: every startup, filterable by emirate, zone and sector"], ["intelligence.png", "The intelligence page: hiring and funding, refreshed weekly"]], title: "UAE Startup Map", meta: "2026 · solo · live",
     summary: "A public map of every UAE startup I could find and check. The lights at the top of this page are it.",
     caso: [
       ["Context", "No public list of UAE startups said where its facts came from."],
@@ -32,7 +32,7 @@ export const projects = [
     links: [["Live site", "https://uaestartupmap.com"]],
   },
   {
-    slug: "corrobo", title: "Corrobo", meta: "2026 · solo · published on PyPI",
+    slug: "corrobo", media: [["checker.png", "Did my agent lie? A free checker built on the same idea, in the browser"], ["judged.png", "How a claim is judged: fixed rules, the same verdict for the same input"]], title: "Corrobo", meta: "2026 · solo · published on PyPI",
     summary: "When an AI agent says done, Corrobo reads the real system to see whether it actually happened.",
     caso: [
       ["Context", "Agents and their tools report success when nothing happened: the say-do gap."],
@@ -43,7 +43,7 @@ export const projects = [
     links: [["PyPI", "https://pypi.org/project/corrobo/"], ["Free checker", "https://fahad10inb.github.io/did-my-agent-lie/"]],
   },
   {
-    slug: "ai-companion", title: "AI companion app", meta: "May 2026 to now · full-stack engineer at a stealth startup",
+    slug: "ai-companion", media: [["system.png", "How a reply is built, simplified (stealth startup, no product shown)"], ["gate.png", "The release gate: 34 simulated users grade every change"]], title: "AI companion app", meta: "May 2026 to now · full-stack engineer at a stealth startup",
     summary: "Shipped a generative-AI companion end to end, then built the tests that keep it honest.",
     caso: [
       ["Context", "A companion has to remember the person and stay safe, and both fail quietly."],
@@ -54,7 +54,7 @@ export const projects = [
     links: [],
   },
   {
-    slug: "receptionai", title: "ReceptionAI", meta: "2026 · solo · deployed",
+    slug: "receptionai", media: [["demo.png", "The live demo: the chat on the left, every action the agent takes on the right"], ["landing.png", "The product page for Dubai real-estate brokerages, in English and Arabic"]], title: "ReceptionAI", meta: "2026 · solo · deployed",
     summary: "A WhatsApp receptionist for UAE real-estate agencies, with code that checks the model did what it said.",
     caso: [
       ["Context", "A model that says \"I've saved your details\" without saving them loses an agency real buyers."],
@@ -67,13 +67,19 @@ export const projects = [
 ];
 
 export const also = [
-  { t: "Flipside", d: "Change one moment in a classic cricket match and AI writes what happens next.", u: "https://flipsidecricket.vercel.app" },
-  { t: "SyncTrek", d: "Multi-agent travel itineraries. 58 stars on GitHub.", u: "https://github.com/fahad10inb/SyncTrek" },
-  { t: "FinSight", d: "Market data and ML insights, built with a team of four.", u: "https://github.com/fahad10inb/Stock_prediction" },
+  { t: "Flipside", img: "flipside.png", d: "Change one moment in a classic cricket match and AI writes what happens next.", u: "https://flipsidecricket.vercel.app" },
+  { t: "SyncTrek", img: "synctrek.png", d: "Multi-agent travel itineraries. 58 stars on GitHub.", u: "https://github.com/fahad10inb/SyncTrek" },
+  { t: "FinSight", img: "finsight.png", d: "Market data and ML insights, built with a team of four.", u: "https://github.com/fahad10inb/Stock_prediction" },
 ];
 
 export const oss = [
   { t: "StaysUp agentbus-cockpit #195", s: "open", d: "Text cuts that never split a flag or a skin-tone emoji. Grew out of my review of #101.", u: "https://github.com/StaysUp/agentbus-cockpit/pull/195" },
   { t: "dontbemichael #240", s: "merged", d: "Mail search no longer fails on an email with an unreadable date.", u: "https://github.com/agentvivekkumar/dontbemichael/pull/240" },
   { t: "Crawl4AI #2758", s: "issue", d: "Error pages were cached and later returned as success. Found while testing it on 100 sites.", u: "https://github.com/unclecode/crawl4ai/issues/2758" },
+];
+
+// Add the LinkedIn post URL to links when it is known: ["Watch on LinkedIn", "https://www.linkedin.com/..."]
+export const talks = [
+  { title: "The say-do gap in AI agents", event: "AI Tinkerers Dubai", date: "August 2026",
+    desc: "Why an agent's \"done\" needs checking against the real system, and how I check it.", links: [] },
 ];

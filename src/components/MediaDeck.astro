@@ -1,0 +1,44 @@
+---
+// Two screenshots per project as a tilted deck that echoes the hero map. Hover: the cards
+// straighten and fan apart. Click: full size in a lightbox. Phones: a swipeable strip.
+import { Image } from "astro:assets";
+interface Props { slug: string; media: [string, string][]; flip?: boolean; num: number }
+const { slug, media, flip = false, num } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>("../assets/work/*/*.png", { eager: true });
+const pick = (f: string) => all[`../assets/work/${slug}/${f}`]?.default;
+const letters = "ABCD";
+---
+<div class={`deck ${flip ? "flip" : ""}`}>
+  {media.map(([file, cap], i) => {
+    const img = pick(file);
+    return img && (
+      <figure class={`card c${i}`}>
+        <button type="button" class="zoom" data-full={img.src} data-cap={`FIG. 0${num}.${letters[i]} · ${cap}`} aria-label={`Open larger: ${cap}`}>
+          <Image src={img} alt={cap} widths={[640, 960, 1440]} sizes="(max-width: 800px) 86vw, 640px" loading="lazy" decoding="async" />
+        </button>
+      </figure>
+    );
+  })}
+</div>
+
+<style>
+  .deck { position: relative; perspective: 1600px; min-height: 560px; }
+  .card { position: absolute; width: 74%; margin: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s; transform-style: preserve-3d; }
+  .card .zoom { display: block; width: 100%; padding: 0; border: 1px solid #2B3A35; border-radius: 10px; overflow: hidden; background: #0D1110; cursor: zoom-in; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+  .card :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .card figcaption { font: 400 12px/1.5 "Martian Mono", monospace; color: var(--dim); margin-top: 12px; max-width: 46ch; opacity: 0; transition: opacity .4s; }
+  .card figcaption span { color: var(--acc); }
+  .c0 { top: 0; left: 0; z-index: 2; transform: rotateY(-14deg) rotateX(6deg) rotateZ(-1deg); }
+  .c1 { top: 70px; left: 24%; z-index: 1; transform: rotateY(-14deg) rotateX(6deg) translateZ(-120px) rotateZ(2deg); filter: brightness(.72); }
+  .flip .c0 { left: auto; right: 0; transform: rotateY(14deg) rotateX(6deg) rotateZ(1deg); }
+  .flip .c1 { left: auto; right: 24%; transform: rotateY(14deg) rotateX(6deg) translateZ(-120px) rotateZ(-2deg); }
+  .deck:hover .c0, .deck:focus-within .c0 { transform: translateX(-2%) translateY(-10px); }
+  .deck:hover .c1, .deck:focus-within .c1 { transform: translateX(6%) translateY(120px) scale(.94); filter: none; }
+  .flip:hover .c0, .flip:focus-within .c0 { transform: translateX(2%) translateY(-10px); }
+  .flip:hover .c1, .flip:focus-within .c1 { transform: translateX(-6%) translateY(120px) scale(.94); filter: none; }
+  @media (max-width: 900px) {
+    .deck { perspective: none; min-height: 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 0 22px 8px; }
+    .card, .flip .card { position: static; flex: 0 0 86%; transform: none !important; filter: none !important; scroll-snap-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>

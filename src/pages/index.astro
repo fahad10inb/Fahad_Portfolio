@@ -1,8 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import NightMap from "../components/NightMap.astro";
+import MediaDeck from "../components/MediaDeck.astro";
+import { Image } from "astro:assets";
+const thumbs = import.meta.glob<{ default: ImageMetadata }>("../assets/work/also/*.png", { eager: true });
 import map from "../data/map.json";
-import { person, impact, projects, also, oss } from "../data/site.js";
+import { person, impact, projects, also, oss, talks } from "../data/site.js";
 const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager: true })) as any[];
 ---
 <Base>
@@ -28,12 +31,15 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
   <section class="sec" aria-labelledby="work">
     <h2 id="work" class="label">Selected work</h2>
     {projects.map((p, i) => (
-      <article class="proj">
-        <p class="pnum">0{i + 1} / 0{projects.length}</p>
-        <div class="phead"><h3><a href={`/work/${p.slug}/`}>{p.title}</a></h3><p class="pmeta">{p.meta}</p></div>
-        <p class="psum">{p.summary}</p>
-        <dl class="caso">{p.caso.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <p class="plinks"><a href={`/work/${p.slug}/`}>Read the case study</a>{p.links.map(([l, u]) => <a href={u}>{l}</a>)}</p>
+      <article class={`proj ${i % 2 ? "rev" : ""}`}>
+        <div class="ptxt">
+          <p class="pnum">0{i + 1} / 0{projects.length}</p>
+          <div class="phead"><h3><a href={`/work/${p.slug}/`}>{p.title}</a></h3><p class="pmeta">{p.meta}</p></div>
+          <p class="psum">{p.summary}</p>
+          <dl class="caso">{p.caso.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="plinks"><a href={`/work/${p.slug}/`}>Read the case study</a>{p.links.map(([l, u]) => <a href={u}>{l}</a>)}</p>
+        </div>
+        <MediaDeck slug={p.slug} media={p.media} flip={i % 2 === 1} num={i + 1} />
       </article>
     ))}
   </section>
@@ -52,10 +58,20 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
     </div>
     <div>
       <h2 class="label">Also built</h2>
-      <ul class="list">{also.map((a) => <li><a href={a.u}>{a.t}</a><p>{a.d}</p></li>)}</ul>
-      <h2 class="label" style="margin-top:44px">Talks</h2>
-      <p class="talk"><b>The say-do gap in AI agents.</b> AI Tinkerers Dubai, August 2026. Why an agent's "done" needs checking against the real system, and how I check it.</p>
+      <ul class="list also">{also.map((a) => { const t = a.img && thumbs[`../assets/work/also/${a.img}`]?.default; return (<li>{t && <a class="th" href={a.u} tabindex="-1" aria-hidden="true"><Image src={t} alt="" widths={[240, 480]} sizes="160px" loading="lazy" /></a>}<div><a href={a.u}>{a.t}</a><p>{a.d}</p></div></li>); })}</ul>
     </div>
+  </section>
+
+  <section class="sec talks" aria-labelledby="talks">
+    <h2 id="talks" class="label">Talks</h2>
+    {talks.map((t) => (
+      <article class="talk">
+        <p class="tmeta">{t.event} · {t.date}</p>
+        <h3 class="ttitle">{t.title}</h3>
+        <p class="tdesc">{t.desc}</p>
+        <p class="plinks">{t.links.map(([l, u]) => <a href={u}>{l}</a>)}<a href="/writing/say-do-gap/">Read the written version</a></p>
+      </article>
+    ))}
   </section>
 </Base>
 
@@ -86,9 +102,11 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
   .impact li:last-child { border: 0; }
   .impact b { display: block; font: 700 48px/1 "Bricolage Grotesque", sans-serif; color: var(--acc); letter-spacing: -.03em; margin-bottom: 8px; }
   .impact span { font-size: 15px; color: var(--soft); line-height: 1.4; display: block; }
-  .sec { padding: 88px 48px 0; max-width: 1240px; }
+  .sec { padding: 88px 48px 0; max-width: 1320px; }
   .label { font: 500 12.5px "Martian Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
-  .proj { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+  .proj { padding: 56px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; }
+  .proj.rev .ptxt { order: 2; }
+  .proj.rev :global(.deck) { order: 1; }
   .pnum { font: 500 13px "Martian Mono", monospace; color: var(--acc); margin: 0 0 6px; }
   .phead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
   h3 { margin: 0; font: 800 clamp(40px, 6vw, 76px)/.95 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; }
@@ -96,33 +114,47 @@ const posts = Object.values(import.meta.glob("../content/writing/*.md", { eager:
   h3 a:hover { color: var(--acc); }
   .pmeta { font: 400 12.5px "Martian Mono", monospace; color: var(--dim); margin: 0; }
   .psum { font-size: 21px; color: var(--soft); max-width: 46ch; margin: 12px 0 0; }
-  .caso { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 32px 0 0; }
+  .caso { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; margin: 28px 0 0; }
   .caso div { border-top: 1px solid var(--acc); padding-top: 14px; }
   dt { font: 500 12px "Martian Mono", monospace; color: var(--acc); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
   dd { margin: 0; font-size: 16px; color: #C9D1CE; line-height: 1.5; }
   .plinks { display: flex; flex-wrap: wrap; gap: 10px 22px; font: 500 14px "Martian Mono", monospace; margin: 28px 0 0; }
   .plinks a { text-decoration: none; border-bottom: 1px solid var(--acc); padding: 6px 0 2px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-bottom: 96px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
   .list { list-style: none; margin: 0; padding: 0; }
+  .also li { display: flex; gap: 16px; align-items: flex-start; }
+  .th { flex: 0 0 132px; border: 1px solid #2B3A35; border-radius: 6px; overflow: hidden; line-height: 0; margin-top: 4px; }
+  .th :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .4s; }
+  .th:hover :global(img) { transform: scale(1.06); }
   .list li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
   .list a { font-weight: 500; }
   .list p { margin: 4px 0 0; color: var(--soft); font-size: 16px; }
   .st { font: 500 11px "Martian Mono", monospace; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 3px; margin-left: 10px; color: var(--soft); vertical-align: 2px; }
   .st.merged { color: var(--acc); border-color: #2F6B57; }
-  .talk { color: var(--soft); font-size: 16px; margin: 12px 0 0; }
-  .talk b { color: var(--ink); }
+  .talks { padding-bottom: 96px; }
+  .talk { padding: 28px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 220px 1fr; column-gap: 40px; }
+  .tmeta { grid-row: 1 / 4; font: 500 12.5px/1.7 "Martian Mono", monospace; color: var(--acc); margin: 6px 0 0; }
+  .ttitle { font: 800 clamp(30px, 4vw, 44px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; margin: 0; }
+  .tdesc { color: var(--soft); font-size: 18px; max-width: 56ch; margin: 12px 0 0; }
+  .talk .plinks { margin-top: 18px; }
+  @media (max-width: 1100px) { .proj { grid-template-columns: 1fr; gap: 32px; } .proj.rev .ptxt { order: 0; } }
   @media (max-width: 800px) {
     .hero { padding: 0 22px 40px; }
     .tag { display: none; }
     .impact { grid-template-columns: 1fr 1fr; padding: 0 22px; }
-    .impact li { padding: 24px 12px 24px 0; }
-    .impact li + li { padding-left: 12px; }
-    .impact li:nth-child(2) { border-right: 0; }
-    .impact li:nth-child(3) { padding-left: 0; }
+    .impact li, .impact li + li { padding: 24px 0; border-right: 0; }
+    .impact li:nth-child(odd) { padding-right: 16px; border-right: 1px solid var(--rule); }
+    .impact li:nth-child(even) { padding-left: 16px; }
+    .impact li:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
     .impact b { font-size: 36px; }
     .sec { padding: 64px 22px 0; }
     .caso { grid-template-columns: 1fr; gap: 18px; }
+    .proj { grid-template-columns: 1fr; gap: 28px; }
+    .proj.rev .ptxt { order: 0; }
+    .th { flex-basis: 96px; }
     .two { grid-template-columns: 1fr; gap: 40px; }
+    .talk { grid-template-columns: 1fr; }
+    .tmeta { grid-row: auto; margin: 0 0 8px; }
     .lede { font-size: 21px; }
   }
 </style>

@@ -1,7 +1,6 @@
 ---
-// Shared page shell: fonts, Night Map colours, the live top bar and the footer.
+// Shared page shell: fonts, Night Map colours, the top bar with the Dubai clock, and the footer.
 import { person } from "../data/site.js";
-import map from "../data/map.json";
 interface Props { title?: string; description?: string; path?: string }
 const { title = `${person.name} · AI engineer, Dubai`, description = person.line, path = "/" } = Astro.props;
 const site = "https://fahad10-portfolio.vercel.app";
@@ -30,7 +29,6 @@ const site = "https://fahad10-portfolio.vercel.app";
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a href="/" class="who"><b>{person.name.toUpperCase()}</b> · AI ENGINEER</a>
-    <span class="live">● LIVE · {map.total} STARTUPS · UPDATED {map.asOf}</span>
     <span>DUBAI <b class="clock">--:--:--</b></span>
   </header>
   <main id="main"><slot /></main>
@@ -40,7 +38,20 @@ const site = "https://fahad10-portfolio.vercel.app";
     <p>Off the clock: cricket. Hence Flipside.</p>
     <p><a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.github}>GitHub</a> · <a href={person.linkedin}>LinkedIn</a> · Dubai, GST (UTC+4) · Updated December 2026</p>
   </footer>
+  <dialog id="lb" aria-label="Image">
+    <button type="button" class="lbx" aria-label="Close">Close ✕</button>
+    <img id="lbimg" alt="" />
+    <p id="lbcap"></p>
+  </dialog>
   <script is:inline>
+    (function () {
+      var lb = document.getElementById("lb"), li = document.getElementById("lbimg"), lc = document.getElementById("lbcap");
+      document.addEventListener("click", function (e) {
+        var z = e.target.closest && e.target.closest(".zoom");
+        if (z) { li.src = z.dataset.full; li.alt = z.dataset.cap; lc.textContent = z.dataset.cap; lb.showModal(); }
+        else if (e.target === lb || (e.target.closest && e.target.closest(".lbx"))) lb.close();
+      });
+    })();
     (function () {
       function tick() {
         var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -70,9 +81,13 @@ const site = "https://fahad10-portfolio.vercel.app";
   .foot { border-top: 1px solid var(--rule); padding: 40px 48px 56px; font: 400 12.5px/1.9 "Martian Mono", monospace; color: var(--dim); }
   .foot p { margin: 0; }
   .foot a { color: var(--soft); }
+  #lb { border: 1px solid var(--rule); border-radius: 12px; background: #0D1110; color: var(--ink); padding: 18px; max-width: min(1400px, 94vw); width: 94vw; }
+  #lb::backdrop { background: rgba(5,7,6,.88); }
+  #lb img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  #lb p { font: 400 13px "Martian Mono", monospace; color: var(--soft); margin: 12px 0 0; }
+  .lbx { float: right; margin: 0 0 10px; font: 500 13px "Martian Mono", monospace; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
   @media (max-width: 800px) {
     .bar { padding: 16px 22px; flex-wrap: wrap; row-gap: 4px; }
-    .bar .live { order: 3; width: 100%; }
     .foot { padding: 32px 22px 48px; }
   }
 </style>
