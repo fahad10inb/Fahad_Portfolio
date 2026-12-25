@@ -81,5 +81,5 @@ export const oss = [
 // Add the LinkedIn post URL to links when it is known: ["Watch on LinkedIn", "https://www.linkedin.com/..."]
 export const talks = [
   { title: "The say-do gap in AI agents", event: "AI Tinkerers Dubai", date: "August 2026",
-    desc: "Why an agent's \"done\" needs checking against the real system, and how I check it.", links: [] },
+    desc: "Why an agent's \"done\" needs checking against the real system, and how I check it.", links: [["See the post on LinkedIn", "https://www.linkedin.com/posts/fahad-rahiman_aitinkerers-aitinkerersdubai-ugcPost-7492493484197842944-HAf3/"]] },
 ];
